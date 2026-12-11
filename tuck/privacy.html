@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · tuck</title>
+  <meta name="description" content="tuck collects nothing and has no network code. Everything stays on your PC.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://tuck.kishandoshi.me/privacy.html">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The same text as PRIVACY.md in the repository; change both together. -->
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="28" height="28"> tuck</a>
+    <nav>
+      <a href="https://github.com/kishanDoshi8/tuck">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="doc">
+      <h1>Privacy policy</h1>
+      <p>Last updated: 7 December 2026</p>
+      <p>tuck is a local-only vault for developer credentials and snippets. It does not collect, send or share any data.</p>
+      <h2>What tuck stores, and where</h2>
+      <p>Everything stays on your computer:</p>
+      <ul>
+        <li><strong>Your vault:</strong> the items you save, encrypted in a KeePass (KDBX 4) file, by default <code>Documents\tuck\vault.kdbx</code>, plus up to five backups next to it. Only your master password opens it.</li>
+        <li><strong>Settings:</strong> <code>config.json</code> in tuck's app data folder.</li>
+        <li><strong>Error log:</strong> <code>tuck.log</code> in tuck's app data folder, at most about 2 MB. It records startup, locks and errors, never your values or key names.</li>
+      </ul>
+      <p>You can delete any of these at any time. Uninstalling tuck removes the app; the vault in Documents is kept unless you delete it.</p>
+      <h2>What tuck sends</h2>
+      <p>Nothing. tuck has no network code: no accounts, no sync, no analytics, no telemetry, no crash reporting and no update checks. Values you copy or paste with tuck go only to the Windows clipboard and are marked to stay out of clipboard history and cloud clipboard sync.</p>
+      <h2>Third parties</h2>
+      <p>tuck itself shares nothing with anyone. Windows components it relies on follow Microsoft's own privacy terms:</p>
+      <ul>
+        <li>The <strong>Microsoft Store</strong> and Windows may collect install and crash data under your Windows diagnostic data settings, including Windows Error Reporting crash reports. These are controlled by Windows, not by tuck; you can limit them in Settings, Privacy &amp; security, Diagnostics &amp; feedback.</li>
+        <li><strong>Microsoft Edge WebView2</strong>, which draws tuck's windows, follows your Windows and Edge diagnostic data settings. tuck's windows load only tuck's own built-in pages.</li>
+        <li><strong>Windows Hello</strong>, if you turn on quick unlock, is handled entirely by Windows.</li>
+      </ul>
+      <p>See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
+      <h2>Children</h2>
+      <p>tuck collects no personal data from anyone, including children.</p>
+      <h2>Changes</h2>
+      <p>Changes to this policy are made in <a href="https://github.com/kishanDoshi8/tuck/blob/main/PRIVACY.md">PRIVACY.md</a> in the tuck repository, and its history is public there.</p>
+      <h2>Contact</h2>
+      <p>Open an issue at <a href="https://github.com/kishanDoshi8/tuck/issues">https://github.com/kishanDoshi8/tuck/issues</a>. For security problems, see <a href="https://github.com/kishanDoshi8/tuck/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+    </section>
+  </main>
+  <footer class="bottom">
+    <span>Made by <a href="https://kishandoshi.me">Kishan Doshi</a></span>
+    <a href="./">Home</a>
+    <a href="https://github.com/kishanDoshi8/tuck/blob/main/LICENSE">MIT license</a>
+    <a href="https://github.com/kishanDoshi8/tuck/issues">Feedback</a>
+  </footer>
+</body>
+</html>

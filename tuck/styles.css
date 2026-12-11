@@ -1,0 +1,521 @@
+/* The app's own palette and type, so the page looks like the product. */
+:root {
+  --bg: #1b1b1b;
+  --bg-raised: #242424;
+  --fg: #f0f0f0;
+  --muted: #a8a8a8;
+  --border: #363636;
+  --accent: #d9a548;
+  --on-accent: #1b1b1b;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa;
+    --bg-raised: #ffffff;
+    --fg: #1b1b1b;
+    --muted: #5f5f5f;
+    --border: #e0e0e0;
+    --accent: #8f5f0b;
+    --on-accent: #ffffff;
+    color-scheme: light;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  /* Screenshots slide in from the sides; no sideways scrollbar meanwhile. */
+  overflow-x: clip;
+}
+
+a {
+  color: var(--accent);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-raised);
+  font-size: 0.75em;
+  line-height: 1.7;
+  text-align: center;
+  vertical-align: 0.18em;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+main > section {
+  width: min(1080px, 100% - 40px);
+  margin: 0 auto;
+}
+
+/* Header and footer */
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(1080px, 100% - 40px);
+  margin: 0 auto;
+  padding: 18px 0;
+}
+
+.top nav {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.top nav a,
+.bottom a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.top nav a:hover,
+.bottom a:hover {
+  color: var(--fg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bottom {
+  flex-wrap: wrap;
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.bottom span {
+  margin-right: auto;
+}
+
+.bottom span a {
+  color: var(--fg);
+}
+
+/* Hero */
+
+.hero {
+  padding: 64px 0 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 14em;
+  margin: 0 auto 18px;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 36em;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--muted);
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* App screenshots, framed like a window. */
+.window {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #202020;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+.hero-video {
+  max-width: 960px;
+  margin: 44px auto 0;
+}
+
+.hero-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Problem */
+
+.problem {
+  max-width: 760px;
+  padding: 72px 0 24px;
+  font-size: 19px;
+}
+
+.problem h2,
+.secrets h2,
+.open h2,
+.final h2 {
+  font-size: clamp(30px, 4vw, 40px);
+  margin: 0 0 16px;
+}
+
+/* Steps */
+
+.steps {
+  display: grid;
+  gap: 88px;
+  padding: 72px 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.step:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.step:nth-child(even) .step-text {
+  order: 2;
+}
+
+/* The management window is wide: text above, screenshot at full width. */
+.step.wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.step.wide .step-text {
+  order: 0;
+  max-width: 40em;
+}
+
+.step h2 {
+  margin: 0 0 14px;
+  font-size: 28px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.step .step-label {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Security */
+
+.secrets {
+  padding: 40px 0;
+}
+
+.secrets ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.secrets li {
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-raised);
+  color: var(--muted);
+}
+
+.secrets li strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fg);
+}
+
+/* Built in the open */
+
+.open {
+  padding: 56px 0 24px;
+}
+
+.open p {
+  max-width: 40em;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Last call */
+
+.final {
+  padding: 72px 0 32px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  .top nav a:not(:last-child) {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+
+  .step,
+  .secrets ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    gap: 20px;
+  }
+
+  .step:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step:nth-child(even) .step-text {
+    order: 0;
+  }
+
+  .steps {
+    gap: 56px;
+  }
+}
+
+/* Text pages (privacy policy) */
+
+.doc {
+  max-width: 720px;
+  padding: 40px 0;
+}
+
+.doc h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+}
+
+.doc h2 {
+  margin: 36px 0 8px;
+  font-size: 24px;
+}
+
+.doc li {
+  margin-bottom: 6px;
+}
+
+/* Motion. CSS only, so the page still runs no scripts and the CSP stays
+   strict. Everything is visible without it: browsers that lack scroll-driven
+   animations, and readers who ask for reduced motion, get the still page. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* The hero comes in on load, one line after another. */
+  .hero > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero .lede {
+    animation-delay: 0.08s;
+  }
+
+  .hero .cta {
+    animation-delay: 0.16s;
+  }
+
+  .hero .fine {
+    animation-delay: 0.22s;
+  }
+
+  .hero .hero-video {
+    animation-delay: 0.3s;
+  }
+
+  .button {
+    transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Further down, each part rises in as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    @keyframes slide-left {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+    }
+
+    @keyframes slide-right {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+    }
+
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.96);
+      }
+    }
+
+    .problem > *,
+    .step-text,
+    .secrets h2,
+    .secrets li,
+    .secrets .fine,
+    .open > *,
+    .final > *,
+    .step .window {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+
+    /* Screenshots slide in from the side they sit on. */
+    .step .window {
+      animation-name: slide-right;
+    }
+
+    .step:nth-child(even) .window {
+      animation-name: slide-left;
+    }
+
+    .step.wide .window {
+      animation-name: settle;
+    }
+
+    /* Two cards a row: the right one trails the left a little. */
+    .secrets li:nth-child(even) {
+      animation-range: entry 20% entry 90%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  @supports (animation-timeline: view()) {
+    /* Stacked on a phone: everything rises, nothing slides sideways. */
+    .step .window,
+    .step:nth-child(even) .window {
+      animation-name: rise;
+    }
+
+    .secrets li:nth-child(even) {
+      animation-range: entry 10% entry 80%;
+    }
+  }
+}

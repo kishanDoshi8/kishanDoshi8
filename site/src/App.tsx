@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dice } from "./components/Dice";
 import { Disclosure } from "./components/Disclosure";
 import { DotPortrait } from "./components/DotPortrait";
@@ -7,7 +7,7 @@ import { LightsOut } from "./components/LightsOut";
 import { Pizza } from "./components/Pizza";
 import { Problems } from "./components/Problems";
 import { TorontoClock } from "./components/TorontoClock";
-import { crow, education, intro, jobs, links, now, problems, toolbox } from "./content";
+import { crow, education, intro, jobs, links, now, problems, toolbox, tuck } from "./content";
 
 function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: ReactNode }) {
   return (
@@ -28,6 +28,101 @@ function Tile({ title, children, className = "" }: { title: string; children: Re
     <article className={`flex flex-col gap-4 rounded-[var(--radius-widget)] bg-tile p-6 ${className}`}>
       <h3 className="text-lg font-semibold">{title}</h3>
       {children}
+    </article>
+  );
+}
+
+function Facts({ facts }: { facts: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 text-sm">
+      {facts.map((fact, i) => (
+        <li key={fact} className="inline-flex items-center gap-2 rounded-full bg-tile-raised px-3 py-1.5">
+          {/* Red means live: only the first fact gets the dot. */}
+          {i === 0 && <span aria-hidden className="size-2 rounded-full bg-kurta" />}
+          {fact}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// A side project: text on the left, a screenshot on the right. The screenshot
+// panel is only as tall as the text, so a phone screenshot is cropped at the
+// bottom instead of stretching the card; it fades into the tile.
+function ProjectCard({
+  title,
+  facts,
+  body,
+  built,
+  stack,
+  links,
+  media,
+  moreMedia,
+}: {
+  title: string;
+  facts: string[];
+  body: string;
+  built: string;
+  stack: string[];
+  links: { href: string; label: string }[];
+  media: ReactNode;
+  // Shown under the media while "How it's built" is open, on wide screens
+  // only: the open text makes the panel taller, and this fills the space.
+  moreMedia?: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  return (
+    <article className="grid gap-6 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_20rem] md:gap-8 md:p-8">
+      <div className="flex flex-col gap-4">
+        <h3 className="font-dot text-4xl font-extrabold">{title}</h3>
+        <Facts facts={facts} />
+        <p className="max-w-[58ch] leading-relaxed text-fg/85">{body}</p>
+        {/* Outlined, unlike the facts above: what it's made with, for a quick scan. */}
+        <ul aria-label="Built with" className="flex flex-wrap gap-1.5 text-xs text-dim">
+          {stack.map((item) => (
+            <li key={item} className="rounded-full border border-line px-2.5 py-1">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Disclosure label="How it's built" onToggle={setOpen}>
+          <p className="max-w-[58ch] leading-relaxed text-fg/85">{built}</p>
+        </Disclosure>
+        <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+          {links.map((link) => (
+            <ExternalLink key={link.href} href={link.href}>
+              {link.label}
+            </ExternalLink>
+          ))}
+        </p>
+      </div>
+      <a
+        href={links[0].href}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={-1}
+        aria-hidden
+        className="relative block h-56 overflow-hidden rounded-[calc(var(--radius-widget)-0.5rem)] bg-tile-raised md:h-auto md:min-h-56"
+      >
+        <div className="absolute inset-x-0 top-6 flex flex-col items-center gap-4">
+          {media}
+          <AnimatePresence initial={false}>
+            {open && moreMedia && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: reduce ? 0 : 0.28, ease: [0.3, 0, 0.2, 1] }}
+                className="hidden w-full justify-center md:flex"
+              >
+                {moreMedia}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-tile-raised" />
+      </a>
     </article>
   );
 }
@@ -102,55 +197,70 @@ export function App() {
           <Problems items={problems} />
         </Section>
 
-        <Section id="crow" title="Side project">
-          <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_15rem] md:p-8">
-            <div className="flex flex-col gap-4">
-              <h3 className="font-dot text-4xl font-extrabold">{crow.title}</h3>
-              <ul className="flex flex-wrap gap-2 text-sm">
-                {crow.facts.map((fact, i) => (
-                  <li key={fact} className="inline-flex items-center gap-2 rounded-full bg-tile-raised px-3 py-1.5">
-                    {/* Red means live: only the first fact gets the dot. */}
-                    {i === 0 && <span aria-hidden className="size-2 rounded-full bg-kurta" />}
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-              {crow.body.map((p) => (
-                <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
-                  {p}
-                </p>
-              ))}
-              <Disclosure label="How it's built">
-                <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
-                <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
-              </Disclosure>
-              <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-                <ExternalLink href={links.crow}>Play Crow</ExternalLink>
-                <ExternalLink href={links.crowCode}>Read the code</ExternalLink>
-              </p>
-            </div>
-            <a
-              href={links.crow}
-              target="_blank"
-              rel="noreferrer"
-              className="block w-full max-w-[15rem] self-center overflow-hidden rounded-[2rem] border-4 border-tile-raised"
-            >
-              <img
-                src="/crow.webp"
-                width={585}
-                height={1266}
-                loading="lazy"
-                alt="Crow's home screen: 'Call it. Crow about it.' with buttons to start a room or join with a code."
-                className="block h-auto w-full"
-              />
-            </a>
-          </article>
+        <Section id="projects" title="Side projects">
+          <div className="flex flex-col gap-6">
+            <ProjectCard
+              title={tuck.title}
+              facts={tuck.facts}
+              body={tuck.body}
+              built={tuck.built}
+              stack={tuck.stack}
+              links={[
+                { href: links.tuck, label: "Get tuck" },
+                { href: links.tuckCode, label: "Read the code" },
+              ]}
+              media={
+                <img
+                  src="/tuck.webp"
+                  width={1280}
+                  height={880}
+                  loading="lazy"
+                  alt="tuck's search popup: typing 'pg' lists every postgres item, with passwords masked and hosts shown."
+                  className="w-[88%] rounded-lg border-2 border-line"
+                />
+              }
+              moreMedia={
+                <img
+                  src="/tuck-save.webp"
+                  width={1280}
+                  height={880}
+                  loading="lazy"
+                  alt="tuck's save popup: a kubectl command from the clipboard, saved as k8s.prod.restart_api with a 30-day expiry."
+                  className="w-[88%] rounded-lg border-2 border-line"
+                />
+              }
+            />
+            <ProjectCard
+              title={crow.title}
+              facts={crow.facts}
+              body={crow.body}
+              built={crow.built}
+              stack={crow.stack}
+              links={[
+                { href: links.crow, label: "Play Crow" },
+                { href: links.crowCode, label: "Read the code" },
+              ]}
+              media={
+                <img
+                  src="/crow.webp"
+                  width={585}
+                  height={1266}
+                  loading="lazy"
+                  alt="Crow's home screen: 'Call it. Crow about it.' with buttons to start a room or join with a code."
+                  className="w-[13rem] rounded-[1.75rem] border-4 border-line"
+                />
+              }
+            />
+          </div>
         </Section>
 
         <Section id="off" title="Off the clock" note="Most of my favourite evenings involve a game and a pizza.">
           <div className="grid gap-4 lg:grid-cols-2">
             <Tile title="Puzzles">
-              <p className="text-dim">I can't leave one alone. Try this: switch every light off. Each tap flips a light and the ones next to it.</p>
+              <p className="text-dim">
+                I can't leave one alone. Try this: switch every light off. Each tap flips a light and the ones next to
+                it.
+              </p>
               <LightsOut />
             </Tile>
             <Tile title="Pizza">
@@ -178,7 +288,10 @@ export function App() {
             </p>
             <ol className="flex flex-col">
               {jobs.map((job) => (
-                <li key={job.company} className="grid gap-1 border-t border-line py-5 md:grid-cols-[10rem_1fr] md:gap-6">
+                <li
+                  key={job.company}
+                  className="grid gap-1 border-t border-line py-5 md:grid-cols-[10rem_1fr] md:gap-6"
+                >
                   <span className="font-dot text-lg font-extrabold text-fg/80">{job.years}</span>
                   <div>
                     <p className="text-lg">
