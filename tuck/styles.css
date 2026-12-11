@@ -36,6 +36,8 @@ body {
   color: var(--fg);
   font: 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
+  /* Screenshots slide in from the sides; no sideways scrollbar meanwhile. */
+  overflow-x: clip;
 }
 
 a {
@@ -405,4 +407,115 @@ main > section {
 
 .doc li {
   margin-bottom: 6px;
+}
+
+/* Motion. CSS only, so the page still runs no scripts and the CSP stays
+   strict. Everything is visible without it: browsers that lack scroll-driven
+   animations, and readers who ask for reduced motion, get the still page. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* The hero comes in on load, one line after another. */
+  .hero > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero .lede {
+    animation-delay: 0.08s;
+  }
+
+  .hero .cta {
+    animation-delay: 0.16s;
+  }
+
+  .hero .fine {
+    animation-delay: 0.22s;
+  }
+
+  .hero .hero-video {
+    animation-delay: 0.3s;
+  }
+
+  .button {
+    transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Further down, each part rises in as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    @keyframes slide-left {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+    }
+
+    @keyframes slide-right {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+    }
+
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.96);
+      }
+    }
+
+    .problem > *,
+    .step-text,
+    .secrets h2,
+    .secrets li,
+    .secrets .fine,
+    .open > *,
+    .final > *,
+    .step .window {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+
+    /* Screenshots slide in from the side they sit on. */
+    .step .window {
+      animation-name: slide-right;
+    }
+
+    .step:nth-child(even) .window {
+      animation-name: slide-left;
+    }
+
+    .step.wide .window {
+      animation-name: settle;
+    }
+
+    /* Two cards a row: the right one trails the left a little. */
+    .secrets li:nth-child(even) {
+      animation-range: entry 20% entry 90%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  @supports (animation-timeline: view()) {
+    /* Stacked on a phone: everything rises, nothing slides sideways. */
+    .step .window,
+    .step:nth-child(even) .window {
+      animation-name: rise;
+    }
+
+    .secrets li:nth-child(even) {
+      animation-range: entry 10% entry 80%;
+    }
+  }
 }
