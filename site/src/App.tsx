@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dice } from "./components/Dice";
 import { Disclosure } from "./components/Disclosure";
 import { DotPortrait } from "./components/DotPortrait";
@@ -57,6 +57,7 @@ function ProjectCard({
   stack,
   links,
   media,
+  moreMedia,
 }: {
   title: string;
   facts: string[];
@@ -65,7 +66,12 @@ function ProjectCard({
   stack: string[];
   links: { href: string; label: string }[];
   media: ReactNode;
+  // Shown under the media while "How it's built" is open, on wide screens
+  // only: the open text makes the panel taller, and this fills the space.
+  moreMedia?: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
   return (
     <article className="grid gap-6 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_20rem] md:gap-8 md:p-8">
       <div className="flex flex-col gap-4">
@@ -80,7 +86,7 @@ function ProjectCard({
             </li>
           ))}
         </ul>
-        <Disclosure label="How it's built">
+        <Disclosure label="How it's built" onToggle={setOpen}>
           <p className="max-w-[58ch] leading-relaxed text-fg/85">{built}</p>
         </Disclosure>
         <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
@@ -99,7 +105,22 @@ function ProjectCard({
         aria-hidden
         className="relative block h-56 overflow-hidden rounded-[calc(var(--radius-widget)-0.5rem)] bg-tile-raised md:h-auto md:min-h-56"
       >
-        <div className="absolute inset-x-0 top-6 flex justify-center">{media}</div>
+        <div className="absolute inset-x-0 top-6 flex flex-col items-center gap-4">
+          {media}
+          <AnimatePresence initial={false}>
+            {open && moreMedia && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: reduce ? 0 : 0.28, ease: [0.3, 0, 0.2, 1] }}
+                className="hidden w-full justify-center md:flex"
+              >
+                {moreMedia}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-tile-raised" />
       </a>
     </article>
@@ -195,6 +216,16 @@ export function App() {
                   height={880}
                   loading="lazy"
                   alt="tuck's search popup: typing 'pg' lists every postgres item, with passwords masked and hosts shown."
+                  className="w-[88%] rounded-lg border-2 border-line"
+                />
+              }
+              moreMedia={
+                <img
+                  src="/tuck-save.webp"
+                  width={1280}
+                  height={880}
+                  loading="lazy"
+                  alt="tuck's save popup: a kubectl command from the clipboard, saved as k8s.prod.restart_api with a 30-day expiry."
                   className="w-[88%] rounded-lg border-2 border-line"
                 />
               }

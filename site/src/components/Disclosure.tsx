@@ -3,7 +3,15 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DotToggle } from "./Problems";
 
 // A closed-by-default detail, for content only some readers want.
-export function Disclosure({ label, children }: { label: string; children: ReactNode }) {
+export function Disclosure({
+  label,
+  onToggle,
+  children,
+}: {
+  label: string;
+  onToggle?: (open: boolean) => void;
+  children: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const id = useId();
@@ -14,7 +22,10 @@ export function Disclosure({ label, children }: { label: string; children: React
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setOpen(!open);
+          onToggle?.(!open);
+        }}
         className="flex cursor-pointer items-center gap-3 text-fg"
       >
         <DotToggle open={open} />
