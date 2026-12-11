@@ -46,6 +46,51 @@ function Facts({ facts }: { facts: string[] }) {
   );
 }
 
+// A side project: text on the left, a screenshot on the right. The screenshot
+// panel is only as tall as the text, so a phone screenshot is cropped at the
+// bottom instead of stretching the card; it fades into the tile.
+function ProjectCard({
+  title,
+  facts,
+  links,
+  media,
+  children,
+}: {
+  title: string;
+  facts: string[];
+  links: { href: string; label: string }[];
+  media: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <article className="grid gap-6 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_20rem] md:gap-8 md:p-8">
+      <div className="flex flex-col gap-4">
+        <h3 className="font-dot text-4xl font-extrabold">{title}</h3>
+        <Facts facts={facts} />
+        {children}
+        <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+          {links.map((link) => (
+            <ExternalLink key={link.href} href={link.href}>
+              {link.label}
+            </ExternalLink>
+          ))}
+        </p>
+      </div>
+      <a
+        href={links[0].href}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={-1}
+        aria-hidden
+        className="relative block h-56 overflow-hidden rounded-[calc(var(--radius-widget)-0.5rem)] bg-tile-raised md:h-auto md:min-h-56"
+      >
+        <div className="absolute inset-x-0 top-6 flex justify-center">{media}</div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-tile-raised" />
+      </a>
+    </article>
+  );
+}
+
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" className="dot-link">
@@ -118,74 +163,54 @@ export function App() {
 
         <Section id="projects" title="Side projects">
           <div className="flex flex-col gap-6">
-            <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_minmax(16rem,26rem)] md:p-8">
-              <div className="flex flex-col gap-4">
-                <h3 className="font-dot text-4xl font-extrabold">{tuck.title}</h3>
-                <Facts facts={tuck.facts} />
-                {tuck.body.map((p) => (
-                  <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
-                    {p}
-                  </p>
-                ))}
-                <Disclosure label="How it's built">
-                  <p className="max-w-[58ch] leading-relaxed text-fg/85">{tuck.technical}</p>
-                  <p className="mt-3 text-sm text-dim">{tuck.stack.join(", ")}</p>
-                </Disclosure>
-                <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-                  <ExternalLink href={links.tuck}>Get tuck</ExternalLink>
-                  <ExternalLink href={links.tuckCode}>Read the code</ExternalLink>
-                </p>
-              </div>
-              <a
-                href={links.tuck}
-                target="_blank"
-                rel="noreferrer"
-                className="block w-full self-center overflow-hidden rounded-xl border-4 border-tile-raised"
-              >
+            <ProjectCard
+              title={tuck.title}
+              facts={tuck.facts}
+              links={[
+                { href: links.tuck, label: "Get tuck" },
+                { href: links.tuckCode, label: "Read the code" },
+              ]}
+              media={
                 <img
                   src="/tuck.webp"
                   width={1280}
                   height={880}
                   loading="lazy"
                   alt="tuck's search popup: typing 'pg' lists every postgres item, with passwords masked and hosts shown."
-                  className="block h-auto w-full"
+                  className="w-[88%] rounded-lg border-2 border-line"
                 />
-              </a>
-            </article>
-            <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_15rem] md:p-8">
-              <div className="flex flex-col gap-4">
-                <h3 className="font-dot text-4xl font-extrabold">{crow.title}</h3>
-                <Facts facts={crow.facts} />
-                {crow.body.map((p) => (
-                  <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
-                    {p}
-                  </p>
-                ))}
-                <Disclosure label="How it's built">
-                  <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
-                  <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
-                </Disclosure>
-                <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-                  <ExternalLink href={links.crow}>Play Crow</ExternalLink>
-                  <ExternalLink href={links.crowCode}>Read the code</ExternalLink>
-                </p>
-              </div>
-              <a
-                href={links.crow}
-                target="_blank"
-                rel="noreferrer"
-                className="block w-full max-w-[15rem] self-center overflow-hidden rounded-[2rem] border-4 border-tile-raised"
-              >
+              }
+            >
+              <p className="max-w-[58ch] leading-relaxed text-fg/85">{tuck.body}</p>
+            </ProjectCard>
+            <ProjectCard
+              title={crow.title}
+              facts={crow.facts}
+              links={[
+                { href: links.crow, label: "Play Crow" },
+                { href: links.crowCode, label: "Read the code" },
+              ]}
+              media={
                 <img
                   src="/crow.webp"
                   width={585}
                   height={1266}
                   loading="lazy"
                   alt="Crow's home screen: 'Call it. Crow about it.' with buttons to start a room or join with a code."
-                  className="block h-auto w-full"
+                  className="w-[13rem] rounded-[1.75rem] border-4 border-line"
                 />
-              </a>
-            </article>
+              }
+            >
+              {crow.body.map((p) => (
+                <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
+                  {p}
+                </p>
+              ))}
+              <Disclosure label="How it's built">
+                <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
+                <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
+              </Disclosure>
+            </ProjectCard>
           </div>
         </Section>
 

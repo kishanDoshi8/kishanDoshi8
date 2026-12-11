@@ -137,16 +137,9 @@ export const crow = {
 
 export const tuck = {
   title: "tuck",
-  // Short facts shown above the description; the first is the live one.
-  facts: ["Free on the Microsoft Store", "Open source", "Built solo, end to end"],
-  body: [
-    "A hotkey vault for developers on Windows, for everything I used to message to myself. Copy an API key, a server IP or a command, press Ctrl+Alt+J and give it a name. Weeks later, Ctrl+Alt+K and a few letters put it back on the clipboard, or paste it straight into the app you were in.",
-    "Secrets are encrypted on the PC, kept out of Windows clipboard history and cleared after 30 seconds. There's no account, no cloud and no network code at all. Quick notes sit next to the vault, and if a password gets pasted into one, tuck offers to move it into the vault.",
-  ],
-  // Shown only when someone opens "How it's built".
-  technical:
-    "A pure Rust library holds the logic: the save grammar, type detection, per-segment fuzzy search, and the vault itself, stored in the open KeePass (KDBX 4) format with no custom cryptography. A Tauri 2 app with a React frontend wraps it. The frontend never receives a secret unless the user reveals it; copying and auto-paste happen in Rust, and all Windows-specific code (clipboard history exclusion, Windows Hello unlock, locking with the session) sits in one module, the only place unsafe code is allowed. CI runs clippy, the unit tests and Playwright browser tests on Windows and Linux, and tagged releases build the installer and the Store package with checksums and build provenance.",
-  stack: ["Rust", "Tauri", "React", "TypeScript", "KeePass KDBX 4", "Win32", "Playwright", "GitHub Actions"],
+  // The first fact is the live one. Kept short: tuck.kishandoshi.me has the rest.
+  facts: ["Free on the Microsoft Store", "Open source"],
+  body: "A hotkey vault for developers on Windows: save an API key, an IP or a command in two seconds, and find it again in three. Secrets are encrypted, and nothing leaves the PC.",
 };
 
 export type Job = {
