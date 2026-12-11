@@ -126,6 +126,10 @@ export const crow = {
   // The first fact is the live one. Kept short, like tuck's card.
   facts: ["Live at playcrow.app", "About 15 weekly players"],
   body: "A prediction game for friend groups: everyone makes a call before the deadline, and Crow keeps score across a season. I designed and built all of it, and my friends and I play it every week.",
+  // Shown only when someone opens "How it's built".
+  built:
+    "The database enforces every rule: writes go through Postgres functions, and row-level security limits what each player can read. Scheduled jobs sync fixtures and results and send push notifications; CI runs 34 SQL test files, and tagged releases deploy to a DigitalOcean server.",
+  stack: ["React", "TypeScript", "PostgreSQL", "Supabase", "PWA", "GitHub Actions"],
 };
 
 export const tuck = {
@@ -133,6 +137,9 @@ export const tuck = {
   // The first fact is the live one. Kept short: tuck.kishandoshi.me has the rest.
   facts: ["Free on the Microsoft Store", "Open source"],
   body: "A hotkey vault for developers on Windows: save an API key, an IP or a command in two seconds, and find it again in three. Secrets are encrypted, and nothing leaves the PC.",
+  built:
+    "A pure Rust core handles search, type detection and the vault, stored in the open KeePass format with no custom cryptography. The web frontend never receives a secret unless the user reveals it, and CI runs unit and Playwright tests on Windows and Linux.",
+  stack: ["Rust", "Tauri", "React", "TypeScript", "Win32", "Playwright", "GitHub Actions"],
 };
 
 export type Job = {

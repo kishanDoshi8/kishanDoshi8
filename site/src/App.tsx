@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Dice } from "./components/Dice";
+import { Disclosure } from "./components/Disclosure";
 import { DotPortrait } from "./components/DotPortrait";
 import { LightsOut } from "./components/LightsOut";
 import { Pizza } from "./components/Pizza";
@@ -51,22 +52,37 @@ function Facts({ facts }: { facts: string[] }) {
 function ProjectCard({
   title,
   facts,
+  body,
+  built,
+  stack,
   links,
   media,
-  children,
 }: {
   title: string;
   facts: string[];
+  body: string;
+  built: string;
+  stack: string[];
   links: { href: string; label: string }[];
   media: ReactNode;
-  children: ReactNode;
 }) {
   return (
     <article className="grid gap-6 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_20rem] md:gap-8 md:p-8">
       <div className="flex flex-col gap-4">
         <h3 className="font-dot text-4xl font-extrabold">{title}</h3>
         <Facts facts={facts} />
-        {children}
+        <p className="max-w-[58ch] leading-relaxed text-fg/85">{body}</p>
+        {/* Outlined, unlike the facts above: what it's made with, for a quick scan. */}
+        <ul aria-label="Built with" className="flex flex-wrap gap-1.5 text-xs text-dim">
+          {stack.map((item) => (
+            <li key={item} className="rounded-full border border-line px-2.5 py-1">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Disclosure label="How it's built">
+          <p className="max-w-[58ch] leading-relaxed text-fg/85">{built}</p>
+        </Disclosure>
         <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
           {links.map((link) => (
             <ExternalLink key={link.href} href={link.href}>
@@ -165,6 +181,9 @@ export function App() {
             <ProjectCard
               title={tuck.title}
               facts={tuck.facts}
+              body={tuck.body}
+              built={tuck.built}
+              stack={tuck.stack}
               links={[
                 { href: links.tuck, label: "Get tuck" },
                 { href: links.tuckCode, label: "Read the code" },
@@ -179,12 +198,13 @@ export function App() {
                   className="w-[88%] rounded-lg border-2 border-line"
                 />
               }
-            >
-              <p className="max-w-[58ch] leading-relaxed text-fg/85">{tuck.body}</p>
-            </ProjectCard>
+            />
             <ProjectCard
               title={crow.title}
               facts={crow.facts}
+              body={crow.body}
+              built={crow.built}
+              stack={crow.stack}
               links={[
                 { href: links.crow, label: "Play Crow" },
                 { href: links.crowCode, label: "Read the code" },
@@ -199,9 +219,7 @@ export function App() {
                   className="w-[13rem] rounded-[1.75rem] border-4 border-line"
                 />
               }
-            >
-              <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.body}</p>
-            </ProjectCard>
+            />
           </div>
         </Section>
 
