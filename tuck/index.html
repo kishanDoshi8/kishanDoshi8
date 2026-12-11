@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tuck: stop messaging yourself passwords</title>
+  <meta name="description" content="Save keys, IPs, commands and quick notes with one hotkey, and find any of them in seconds. Secrets are encrypted, and nothing leaves your PC. Free for Windows.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://tuck.kishandoshi.me/">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tuck.kishandoshi.me/">
+  <meta property="og:title" content="tuck: stop messaging yourself passwords">
+  <meta property="og:description" content="Save keys, IPs, commands and notes with one hotkey, and find them in seconds. Secrets encrypted, all local. Free for Windows.">
+  <meta property="og:image" content="https://tuck.kishandoshi.me/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- No scripts, fonts, trackers or anything else from another site: the
+       page makes the same promise as the app. -->
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="28" height="28"> tuck</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#secrets">Security</a>
+      <a href="https://github.com/kishanDoshi8/tuck">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Stop messaging yourself passwords.</h1>
+      <p class="lede">Save keys, IPs, commands and quick notes with one hotkey, and find any of them
+        in seconds from whatever app you're in. Secrets are encrypted, and nothing leaves your PC.</p>
+      <div class="cta">
+        <a class="button primary" href="https://apps.microsoft.com/detail/9nl0ssqdcn3h">Get it from the Microsoft Store</a>
+        <a class="button" href="https://github.com/kishanDoshi8/tuck/releases/latest">Download the installer</a>
+      </div>
+      <p class="fine">Windows 10 and 11 · Free and open source (MIT)</p>
+      <figure class="window hero-video">
+        <!-- Muted so it can play by itself; the controls unmute it. -->
+        <video src="img/tuck.mp4" poster="img/tuck-poster.jpg" width="1920" height="1080"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="20-second demo: saving a command with Ctrl+Alt+J, then finding a password by typing postgres.pw"></video>
+      </figure>
+    </section>
+
+    <section class="problem">
+      <h2>Where did I put that?</h2>
+      <p>The API key is in a chat with yourself, in one of three messaging apps. The server IP is
+        in a text file. The SSH command is somewhere in your note-taking app, and the test password
+        is on a sticky note. When you need one, you search four apps. When you get a new one, you
+        think: <em>where do I save this?</em></p>
+      <p><strong>tuck is the one place for all of it, a hotkey away.</strong></p>
+    </section>
+
+    <section id="how" class="steps">
+      <article class="step">
+        <div class="step-text">
+          <p class="step-label">Save in two seconds</p>
+          <h2>Copy it, press <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>J</kbd>, name it.</h2>
+          <p>Names are dotted keys like <code>stripe.test.secret_key</code>. tuck recognises tokens,
+            passwords, connection strings, URLs, IPs and commands, and marks secrets for you.
+            Add <code>@2h</code> or <code>@30d</code> and it expires.</p>
+        </div>
+        <figure class="window"><img src="img/save.webp" width="1280" height="880" loading="lazy"
+          alt="The save popup: the key k8s.prod.restart_api @30d, a kubectl command from the clipboard, detected as a Command that expires in 30 days"></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-text">
+          <p class="step-label">Find in three</p>
+          <h2>Press <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd> and type a few letters.</h2>
+          <p>A few letters of each part are enough: <code>postgres.pw</code> finds
+            <code>postgres.local.password</code>. Enter copies it; Shift+Enter pastes it straight
+            into the app you were in. Filter with <code>ip:</code>, <code>url:</code>,
+            <code>*</code> for secrets or <code>@</code> for what expires.</p>
+        </div>
+        <figure class="window"><img src="img/filter.webp" width="1280" height="880" loading="lazy"
+          alt="Search with the ip: filter, listing only IP addresses"></figure>
+      </article>
+
+      <article class="step">
+        <div class="step-text">
+          <p class="step-label">Notes for the rough stuff</p>
+          <h2>Press <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd> for a scratchpad.</h2>
+          <p>Rough steps, a half-finished command, a list of hosts. It saves as you type, as plain
+            Markdown files you own. Paste a password into a note and tuck offers to move it into
+            the encrypted vault.</p>
+        </div>
+        <figure class="window"><img src="img/nudge.webp" width="1280" height="880" loading="lazy"
+          alt="A note with deploy steps; tuck spots the pasted DB_PASSWORD line and offers to move it to the vault"></figure>
+      </article>
+
+      <article class="step wide">
+        <div class="step-text">
+          <p class="step-label">See everything</p>
+          <h2>A window to tidy up.</h2>
+          <p>Browse every item as a tree, edit values, rename a whole branch at once, and see what
+            expires soon or hasn't been used in months.</p>
+        </div>
+        <figure class="window"><img src="img/manage.webp" width="2000" height="1320" loading="lazy"
+          alt="The management window: items in a tree on the left, the selected item's details on the right"></figure>
+      </article>
+    </section>
+
+    <section id="secrets" class="secrets">
+      <h2>Secrets stay secret</h2>
+      <ul>
+        <li><strong>Encrypted on your PC.</strong> One file in the open KeePass (KDBX 4) format, with
+          rolling backups. Any KeePass app can open it too.</li>
+        <li><strong>Clean clipboard.</strong> Copied values stay out of Windows clipboard history
+          and cloud clipboard, and are cleared after 30 seconds.</li>
+        <li><strong>Locks with Windows.</strong> By default it locks when Windows locks or
+          sleeps, and Windows Hello unlocks it again.</li>
+        <li><strong>Nothing leaves your PC.</strong> No account, no cloud, no telemetry. tuck has no
+          network code at all.</li>
+      </ul>
+      <p class="fine">Notes are plain text files and are not encrypted; the app says so. tuck is in beta:
+        it has had internal security reviews but no independent audit. Keep a backup of your vault.</p>
+    </section>
+
+    <section class="open">
+      <h2>Built in the open</h2>
+      <p>Rust and Tauri, with a React frontend. The design, the security model and every decision
+        are written down in the repository.</p>
+      <ul class="links">
+        <li><a href="https://github.com/kishanDoshi8/tuck">Source code</a></li>
+        <li><a href="https://github.com/kishanDoshi8/tuck/blob/main/docs/SPEC.md">Spec</a></li>
+        <li><a href="https://github.com/kishanDoshi8/tuck/tree/main/docs/decisions">Decision records</a></li>
+        <li><a href="https://github.com/kishanDoshi8/tuck/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://github.com/kishanDoshi8/tuck/blob/main/CHANGELOG.md">Changelog</a></li>
+      </ul>
+    </section>
+
+    <section class="final">
+      <h2>Stop searching four apps.</h2>
+      <div class="cta">
+        <a class="button primary" href="https://apps.microsoft.com/detail/9nl0ssqdcn3h">Get it from the Microsoft Store</a>
+        <a class="button" href="https://github.com/kishanDoshi8/tuck/releases/latest">Download the installer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>Made by <a href="https://kishandoshi.me">Kishan Doshi</a></span>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/kishanDoshi8/tuck/blob/main/LICENSE">MIT license</a>
+    <a href="https://github.com/kishanDoshi8/tuck/issues">Feedback</a>
+  </footer>
+</body>
+</html>

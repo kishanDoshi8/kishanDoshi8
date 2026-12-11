@@ -10,9 +10,11 @@ TypeScript, on top of SQL Server and Postgres.
 Odoo ERP used by 150+ people in 10 countries. Before that, three years on the
 payroll team at GreenSlate in Toronto.
 
-**On the side:** [Crow](https://playcrow.app), a prediction game for friend
-groups. React PWA, with all the game rules in Postgres
-([code](https://github.com/kishanDoshi8/crow)).
+**On the side:** [tuck](https://tuck.kishandoshi.me), a hotkey vault for
+developers on Windows, free on the Microsoft Store. Rust and Tauri, encrypted and
+local only ([code](https://github.com/kishanDoshi8/tuck)). And
+[Crow](https://playcrow.app), a prediction game for friend groups. React PWA,
+with all the game rules in Postgres ([code](https://github.com/kishanDoshi8/crow)).
 
 **Looking for:** a senior developer role in Toronto.
 
@@ -20,4 +22,4 @@ groups. React PWA, with all the game rules in Postgres
 
 ---
 
-<sub>This repo also holds the source for kishandoshi.me, in [`site/`](site/).</sub>
+<sub>This repo also holds the source for kishandoshi.me, in [`site/`](site/), and for tuck.kishandoshi.me, in [`tuck/`](tuck/).</sub>
