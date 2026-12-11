@@ -123,16 +123,9 @@ export const now = {
 
 export const crow = {
   title: "Crow",
-  // Short facts shown above the description.
-  facts: ["Live at playcrow.app", "About 15 weekly players", "Built solo, end to end"],
-  body: [
-    "A prediction game for friend groups. Someone asks a question, everyone makes a call before the deadline, and Crow keeps score across a season. My friends and I play it every week on Premier League, Champions League, IPL and World Cup matches.",
-    "I designed and built all of it: the product and UI, the app, the database and the server it runs on. Fixtures and results arrive on their own, players get reminders before picks close, and it installs on a phone like a native app.",
-  ],
-  // Shown only when someone opens "How it's built".
-  technical:
-    "The browser talks to Postgres directly, so the database enforces every rule: writes go through RPC functions that check membership, deadlines and balances, and row-level security limits what each player can read. Scheduled jobs sync fixtures and live results, fetching each match once for every room that follows it to stay within the provider's rate limit, and send Web Push notifications. Every change runs type checks, linting and 34 SQL test files in CI, and tagged releases deploy to a DigitalOcean server.",
-  stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "pg_cron", "PWA", "nginx", "GitHub Actions"],
+  // The first fact is the live one. Kept short, like tuck's card.
+  facts: ["Live at playcrow.app", "About 15 weekly players"],
+  body: "A prediction game for friend groups: everyone makes a call before the deadline, and Crow keeps score across a season. I designed and built all of it, and my friends and I play it every week.",
 };
 
 export const tuck = {

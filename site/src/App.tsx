@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Dice } from "./components/Dice";
-import { Disclosure } from "./components/Disclosure";
 import { DotPortrait } from "./components/DotPortrait";
 import { LightsOut } from "./components/LightsOut";
 import { Pizza } from "./components/Pizza";
@@ -201,15 +200,7 @@ export function App() {
                 />
               }
             >
-              {crow.body.map((p) => (
-                <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
-                  {p}
-                </p>
-              ))}
-              <Disclosure label="How it's built">
-                <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
-                <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
-              </Disclosure>
+              <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.body}</p>
             </ProjectCard>
           </div>
         </Section>
