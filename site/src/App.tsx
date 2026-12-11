@@ -7,7 +7,7 @@ import { LightsOut } from "./components/LightsOut";
 import { Pizza } from "./components/Pizza";
 import { Problems } from "./components/Problems";
 import { TorontoClock } from "./components/TorontoClock";
-import { crow, education, intro, jobs, links, now, problems, toolbox } from "./content";
+import { crow, education, intro, jobs, links, now, problems, toolbox, tuck } from "./content";
 
 function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: ReactNode }) {
   return (
@@ -29,6 +29,20 @@ function Tile({ title, children, className = "" }: { title: string; children: Re
       <h3 className="text-lg font-semibold">{title}</h3>
       {children}
     </article>
+  );
+}
+
+function Facts({ facts }: { facts: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 text-sm">
+      {facts.map((fact, i) => (
+        <li key={fact} className="inline-flex items-center gap-2 rounded-full bg-tile-raised px-3 py-1.5">
+          {/* Red means live: only the first fact gets the dot. */}
+          {i === 0 && <span aria-hidden className="size-2 rounded-full bg-kurta" />}
+          {fact}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -102,55 +116,86 @@ export function App() {
           <Problems items={problems} />
         </Section>
 
-        <Section id="crow" title="Side project">
-          <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_15rem] md:p-8">
-            <div className="flex flex-col gap-4">
-              <h3 className="font-dot text-4xl font-extrabold">{crow.title}</h3>
-              <ul className="flex flex-wrap gap-2 text-sm">
-                {crow.facts.map((fact, i) => (
-                  <li key={fact} className="inline-flex items-center gap-2 rounded-full bg-tile-raised px-3 py-1.5">
-                    {/* Red means live: only the first fact gets the dot. */}
-                    {i === 0 && <span aria-hidden className="size-2 rounded-full bg-kurta" />}
-                    {fact}
-                  </li>
+        <Section id="projects" title="Side projects">
+          <div className="flex flex-col gap-6">
+            <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_minmax(16rem,26rem)] md:p-8">
+              <div className="flex flex-col gap-4">
+                <h3 className="font-dot text-4xl font-extrabold">{tuck.title}</h3>
+                <Facts facts={tuck.facts} />
+                {tuck.body.map((p) => (
+                  <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
+                    {p}
+                  </p>
                 ))}
-              </ul>
-              {crow.body.map((p) => (
-                <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
-                  {p}
+                <Disclosure label="How it's built">
+                  <p className="max-w-[58ch] leading-relaxed text-fg/85">{tuck.technical}</p>
+                  <p className="mt-3 text-sm text-dim">{tuck.stack.join(", ")}</p>
+                </Disclosure>
+                <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                  <ExternalLink href={links.tuck}>Get tuck</ExternalLink>
+                  <ExternalLink href={links.tuckCode}>Read the code</ExternalLink>
                 </p>
-              ))}
-              <Disclosure label="How it's built">
-                <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
-                <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
-              </Disclosure>
-              <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-                <ExternalLink href={links.crow}>Play Crow</ExternalLink>
-                <ExternalLink href={links.crowCode}>Read the code</ExternalLink>
-              </p>
-            </div>
-            <a
-              href={links.crow}
-              target="_blank"
-              rel="noreferrer"
-              className="block w-full max-w-[15rem] self-center overflow-hidden rounded-[2rem] border-4 border-tile-raised"
-            >
-              <img
-                src="/crow.webp"
-                width={585}
-                height={1266}
-                loading="lazy"
-                alt="Crow's home screen: 'Call it. Crow about it.' with buttons to start a room or join with a code."
-                className="block h-auto w-full"
-              />
-            </a>
-          </article>
+              </div>
+              <a
+                href={links.tuck}
+                target="_blank"
+                rel="noreferrer"
+                className="block w-full self-center overflow-hidden rounded-xl border-4 border-tile-raised"
+              >
+                <img
+                  src="/tuck.webp"
+                  width={1280}
+                  height={880}
+                  loading="lazy"
+                  alt="tuck's search popup: typing 'pg' lists every postgres item, with passwords masked and hosts shown."
+                  className="block h-auto w-full"
+                />
+              </a>
+            </article>
+            <article className="grid gap-8 rounded-[var(--radius-widget)] bg-tile p-6 md:grid-cols-[1fr_15rem] md:p-8">
+              <div className="flex flex-col gap-4">
+                <h3 className="font-dot text-4xl font-extrabold">{crow.title}</h3>
+                <Facts facts={crow.facts} />
+                {crow.body.map((p) => (
+                  <p key={p.slice(0, 20)} className="max-w-[58ch] leading-relaxed text-fg/85">
+                    {p}
+                  </p>
+                ))}
+                <Disclosure label="How it's built">
+                  <p className="max-w-[58ch] leading-relaxed text-fg/85">{crow.technical}</p>
+                  <p className="mt-3 text-sm text-dim">{crow.stack.join(", ")}</p>
+                </Disclosure>
+                <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                  <ExternalLink href={links.crow}>Play Crow</ExternalLink>
+                  <ExternalLink href={links.crowCode}>Read the code</ExternalLink>
+                </p>
+              </div>
+              <a
+                href={links.crow}
+                target="_blank"
+                rel="noreferrer"
+                className="block w-full max-w-[15rem] self-center overflow-hidden rounded-[2rem] border-4 border-tile-raised"
+              >
+                <img
+                  src="/crow.webp"
+                  width={585}
+                  height={1266}
+                  loading="lazy"
+                  alt="Crow's home screen: 'Call it. Crow about it.' with buttons to start a room or join with a code."
+                  className="block h-auto w-full"
+                />
+              </a>
+            </article>
+          </div>
         </Section>
 
         <Section id="off" title="Off the clock" note="Most of my favourite evenings involve a game and a pizza.">
           <div className="grid gap-4 lg:grid-cols-2">
             <Tile title="Puzzles">
-              <p className="text-dim">I can't leave one alone. Try this: switch every light off. Each tap flips a light and the ones next to it.</p>
+              <p className="text-dim">
+                I can't leave one alone. Try this: switch every light off. Each tap flips a light and the ones next to
+                it.
+              </p>
               <LightsOut />
             </Tile>
             <Tile title="Pizza">
@@ -178,7 +223,10 @@ export function App() {
             </p>
             <ol className="flex flex-col">
               {jobs.map((job) => (
-                <li key={job.company} className="grid gap-1 border-t border-line py-5 md:grid-cols-[10rem_1fr] md:gap-6">
+                <li
+                  key={job.company}
+                  className="grid gap-1 border-t border-line py-5 md:grid-cols-[10rem_1fr] md:gap-6"
+                >
                   <span className="font-dot text-lg font-extrabold text-fg/80">{job.years}</span>
                   <div>
                     <p className="text-lg">
