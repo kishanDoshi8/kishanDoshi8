@@ -21,16 +21,18 @@
   <main>
     <section class="doc">
       <h1>Privacy policy</h1>
-      <p>Last updated: 16 December 2026</p>
+      <p>Last updated: 29 December 2026</p>
       <p>tuck is a local-only vault for developer credentials and snippets. It does not collect, send or share any data.</p>
       <h2>What tuck stores, and where</h2>
       <p>Everything stays on your computer:</p>
       <ul>
         <li><strong>Your vault:</strong> the items you save, encrypted in a KeePass (KDBX 4) file, by default <code>Documents\tuck\vault.kdbx</code>, plus up to five backups next to it. Only your master password opens it.</li>
+        <li><strong>Your notes:</strong> plain Markdown files, by default in <code>Documents\tuck\notes</code>. They are <strong>not encrypted</strong>: anyone who can read your files can read them. Deleted notes move to a <code>deleted</code> folder inside it, which tuck never empties.</li>
         <li><strong>Settings:</strong> <code>config.json</code> in tuck's app data folder.</li>
         <li><strong>Error log:</strong> <code>tuck.log</code> in tuck's app data folder, at most about 2 MB. It records startup, locks and errors, never your values or key names.</li>
       </ul>
-      <p>You can delete any of these at any time. Uninstalling tuck removes the app; the vault in Documents is kept unless you delete it.</p>
+      <p>You can delete any of these at any time. Uninstalling tuck removes the app; the vault and notes in Documents are kept unless you delete them.</p>
+      <p>If your Documents folder is synced, for example by OneDrive, that service also uploads the vault (still encrypted) and your notes (readable). tuck does not do this itself; you can choose other folders in Settings.</p>
       <h2>What tuck sends</h2>
       <p>Nothing. tuck has no network code: no accounts, no sync, no analytics, no telemetry, no crash reporting and no update checks. Values you copy or paste with tuck go only to the Windows clipboard and are marked to stay out of clipboard history and cloud clipboard sync.</p>
       <p>When you press the save hotkey, tuck reads the text selected in the app you are in, to fill in the value. In some apps it does this by pressing the copy shortcut and then putting your clipboard back. It reads nothing else, and only then; Settings can turn this off.</p>
