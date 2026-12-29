@@ -9,7 +9,7 @@ the same droplet as kishandoshi.me.
 | `index.html` | The page |
 | `privacy.html` | Privacy policy, the same text as `PRIVACY.md` in the tuck repo. The Microsoft Store listing links here; change both together. |
 | `styles.css` | The app's own palette and type |
-| `img/` | Screenshots and the demo video, rendered from tuck's frontend with fake data |
+| `img/` | Screenshots and the demo video, rendered from tuck's frontend with fake data by the scripts in [`tuck-video/`](../tuck-video/) |
 
 The page loads nothing from other sites (no scripts, web fonts or trackers), the
 same promise the app makes. The nginx config below enforces it with a
