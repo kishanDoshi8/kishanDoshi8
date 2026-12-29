@@ -207,6 +207,21 @@ main > section {
   font-size: 14px;
 }
 
+/* One click selects the whole command: the page has no script for a Copy button. */
+.winget {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.winget code {
+  display: inline-block;
+  padding: 4px 10px;
+  color: var(--fg);
+  white-space: normal;
+  user-select: all;
+}
+
 /* App screenshots, framed like a window. */
 .window {
   margin: 0;
@@ -434,6 +449,7 @@ main > section {
     animation-delay: 0.16s;
   }
 
+  .hero .winget,
   .hero .fine {
     animation-delay: 0.22s;
   }
