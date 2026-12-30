@@ -41,8 +41,12 @@
   #end h1 { font-size:104px; font-weight:600; letter-spacing:-3px; line-height:1.15; }
   #end p { font-size:50px; color:#d3cdc1; margin-top:24px; }
   #end small { font:500 38px var(--sans); color:var(--accent); margin-top:64px; }
+  #stage { position:absolute; inset:0; }
+  /* The Store may crop a trailer's top and bottom, so everything moves inwards. */
+  .store #stage { transform:scale(.84); }
 </style>
 <body>
+<div id="stage">
 <div id="chat" class="win"><div class="bar"><span class="face">S</span>Sam</div>
   <div class="msg" id="m1" style="top:130px">Here's the new staging database password:</div>
   <div class="msg" id="m2" style="top:262px"><div id="value"><i></i><span>fake-password-789</span></div></div>
@@ -58,9 +62,14 @@
 <div class="center" id="safe"><div>Secrets stay encrypted.</div><div>Nothing leaves your PC.</div></div>
 <div class="center" id="end"><img src="../tuck/img/icon.png" alt=""><h1>Stop messaging yourself passwords.</h1>
   <p>One hotkey to save. One to find.</p><small>Free on the Microsoft Store · tuck.kishandoshi.me</small></div>
+</div>
 <script>
 // Every frame is a pure function of time. 100 BPM: a beat is 0.6 s, a bar 2.4 s;
 // scenes change on bars. Times are shared with audio.js through window.T.
+if (new URLSearchParams(location.search).has("store")) {
+  document.body.className = "store";
+  document.querySelector("#end small").textContent = "Free and open source"; // the viewer is already in the Store
+}
 const $ = (id) => document.getElementById(id);
 const T = window.T = { len: 33.6, msg2: 0.6, select: 5.4, saveKeys: 7.2, saveType: 8.4, saveEnter: 12,
   later: 14.4, find: 16.8, findKeys: 20.4, findType: 21.6, paste: 24, connect: 25.2, safe: 26.4, end: 28.8 };

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Super hero art</title>
+<!-- The Store's 16:9 super hero art: the icon's tray and card, large. The Store
+     allows no title or other text on it. hero.cjs saves it as a PNG. -->
+<style>
+  body { margin:0; width:1920px; height:1080px; overflow:hidden; position:relative;
+    background:radial-gradient(1100px 760px at 50% 40%, #59431c 0%, #30271a 38%, #1a1815 72%, #141311 100%); }
+  .card { position:absolute; left:50%; box-sizing:border-box; }
+  .back { border-radius:44px; border:2px solid #ffffff14; background:linear-gradient(#ffffff12, #ffffff05); }
+  .gold { width:660px; height:470px; margin-left:-330px; top:190px; border-radius:56px;
+    background:linear-gradient(160deg, #f3cf83 0%, #dca94c 45%, #b98430 100%);
+    box-shadow:0 40px 90px #0009, inset 0 3px 0 #ffe9b8, 0 0 160px #d9a54840; }
+  .gold i { position:absolute; top:118px; width:62px; height:62px; border-radius:50%; background:#3a2a10; box-shadow:0 2px 0 #ffe0a066; }
+  .tray { width:980px; height:430px; margin-left:-490px; top:440px; border-radius:72px; overflow:hidden;
+    border:3px solid #ffffff30; border-top-color:#ffffff70; background:linear-gradient(#5a5a5ab8, #2b2b2be6 60%, #242424f2);
+    backdrop-filter:blur(26px); box-shadow:0 70px 130px #000c; }
+  .tray::before { content:""; position:absolute; inset:0 0 auto; height:120px; background:linear-gradient(#ffffff24, transparent); }
+  .shade { position:absolute; left:50%; top:880px; width:1100px; height:60px; margin-left:-550px; border-radius:50%; background:#0009; filter:blur(34px); }
+</style>
+<body>
+<div class="card back" style="width:900px; height:300px; margin-left:-450px; top:120px; opacity:.55"></div>
+<div class="card back" style="width:780px; height:340px; margin-left:-390px; top:152px"></div>
+<div class="shade"></div>
+<div class="card gold"><i style="left:167px"></i><i style="left:299px"></i><i style="left:431px"></i></div>
+<div class="card tray"></div>
+</body>
+</html>
