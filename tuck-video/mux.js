@@ -1,6 +1,6 @@
 // Encodes frames/*.png and the soundtrack with WebCodecs, and writes them as an
 // MP4 with the index first, so the page can start playing before it is all there.
-window.encode = async (T, count, fps) => {
+window.encode = async (T, count, fps, { videoRate, audioRate, gop }) => {
   const until = async (encoder, size) => { while (encoder.encodeQueueSize > size) await new Promise((r) => { setTimeout(r, 2); }); };
   const fail = (e) => { throw e; };
   const bytesOf = (chunk) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); return b; };
@@ -11,7 +11,7 @@ window.encode = async (T, count, fps) => {
     track.samples.push({ data: bytesOf(chunk), key: chunk.type === "key", time: chunk.timestamp });
   } });
   const v = new VideoEncoder(collect(video));
-  v.configure({ codec: "avc1.640028", width: 1920, height: 1080, framerate: fps, bitrate: 2_500_000, bitrateMode: "variable", latencyMode: "quality",
+  v.configure({ codec: "avc1.64002a", width: 1920, height: 1080, framerate: fps, bitrate: videoRate, bitrateMode: "variable", latencyMode: "quality",
     hardwareAcceleration: "prefer-software", avc: { format: "avc" } });
   const W = 1920, H = 1080, canvas = new OffscreenCanvas(W, H).getContext("2d", { willReadFrequently: true });
   // Converted here: given RGB frames, Edge's encoder gets the brightness range
@@ -33,7 +33,7 @@ window.encode = async (T, count, fps) => {
     canvas.drawImage(bitmap, 0, 0);
     const frame = new VideoFrame(toYuv(canvas.getImageData(0, 0, W, H).data), { format: "I420", codedWidth: W, codedHeight: H, colorSpace,
       timestamp: Math.round((f * 1e6) / fps), duration: Math.round(1e6 / fps) });
-    v.encode(frame, { keyFrame: f % (fps * 4) === 0 });
+    v.encode(frame, { keyFrame: f % gop === 0 });
     frame.close(); bitmap.close();
     await until(v, 4);
   }
@@ -41,7 +41,7 @@ window.encode = async (T, count, fps) => {
 
   const rate = 48000, buffer = await window.renderAudio(T);
   const a = new AudioEncoder(collect(audio));
-  a.configure({ codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: 2, bitrate: 160_000 });
+  a.configure({ codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: 2, bitrate: audioRate });
   for (let i = 0; i < buffer.length; i += 4800) {
     const n = Math.min(4800, buffer.length - i), data = new Float32Array(n * 2);
     data.set(buffer.getChannelData(0).subarray(i, i + n)); data.set(buffer.getChannelData(1).subarray(i, i + n), n);
@@ -62,7 +62,7 @@ window.encode = async (T, count, fps) => {
   const avc = box("avc1", zero(6), u16(1), zero(16), u16(1920), u16(1080), u32(0x480000), u32(0x480000), u32(0), u16(1), zero(32), u16(24), u16(0xffff),
     box("avcC", config(video.config.description)), box("colr", str("nclx"), u16(1), u16(1), u16(1), [0]));
   const asc = config(audio.config.description), tag = (id, ...body) => { const b = cat(...body.map((x) => (Array.isArray(x) ? Uint8Array.from(x) : x))); return cat([id, b.length], b); };
-  const esds = full("esds", 0, tag(3, u16(2), [0], tag(4, [0x40, 0x15, 0, 0, 0], u32(192000), u32(160000), tag(5, asc)), tag(6, [2])));
+  const esds = full("esds", 0, tag(3, u16(2), [0], tag(4, [0x40, 0x15, 0, 0, 0], u32(audioRate), u32(audioRate), tag(5, asc)), tag(6, [2])));
   const aac = box("mp4a", zero(6), u16(1), zero(8), u16(2), u16(16), zero(4), u32(rate * 65536), esds);
 
   const track = (id, t, scale, step, entry, handler, header, size) => {

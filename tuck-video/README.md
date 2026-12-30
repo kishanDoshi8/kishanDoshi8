@@ -29,6 +29,24 @@ The second takes about two minutes and writes `out/tuck.mp4` and
 `out/tuck-poster.jpg`; copy both to `tuck/img/`. Add seconds after the path
 (`node render.cjs ../../tuck 2.5 9.5`) to get stills only.
 
+## For the Store listing
+
+```bash
+node render.cjs ../../tuck --store
+```
+
+```bash
+node hero.cjs ../../tuck
+```
+
+These write `out/tuck-store.mp4`, its thumbnail `out/tuck-store-thumbnail.png`,
+and `out/tuck-hero.png`, the super hero art from `hero.html`. The Store version
+keeps everything nearer the middle, because the Store may crop a trailer's top
+and bottom. Upload them in Partner Center; `docs/STORE-LISTING.md` in tuck says
+which goes where.
+
+## Changing what is typed
+
 Typing something else in the video needs new data: change `data/main.rs`, run it
 in a small crate that depends on `tuck-core` and `serde_json`, and save what it
 prints as `data.json`.
